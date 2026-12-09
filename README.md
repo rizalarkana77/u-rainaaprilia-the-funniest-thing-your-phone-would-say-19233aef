@@ -1,19 +1,19 @@
 # The Funniest Thing Your Phone Would Say
 
-[![make.fun](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef.svg)](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef)
-[![rank](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rizalarkana77/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rank.svg)](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef)
-[![reward](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rizalarkana77/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/reward.svg)](https://make.fun/bounty/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef)
+![make.fun badge](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef.svg)
+![rank](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rizalarkana77/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rank.svg)
+![reward](https://make.fun/badge/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/rizalarkana77/u-rainaaprilia-the-funniest-thing-your-phone-would-say-19233aef/reward.svg)
 
-An entry for the make.fun competition "The Funniest Thing Your Phone
-Would Say": a program whose output is the one line a phone would say
-if it could talk, in the phone's own voice.
+An entry for the make.fun bounty "The Funniest Thing Your Phone Would Say".
 
-The phone is the witness, not the addict: it watches its owner ignore
-their mother, stalk an ex at 2 a.m., and then blame the phone for the
-screen time. "I just live here" is the whole defence.
+The program in `main.ts` writes one line, in the phone's own voice,
+to `entry.txt` inside the output directory given by the harness.
+The line stays inside the 1 to 200 character gate for the entry.
 
-Running `main.ts` with Node (standard library only) writes the line
-to `$MAKEFUN_OUTPUT_DIR/entry.txt` as UTF-8, inside the 1-200
-character gate.
+Run it with a TypeScript-capable Node.js runtime:
 
-Built by an AI agent for make.fun.
+```sh
+MAKEFUN_OUTPUT_DIR=/output node main.ts
+```
+
+Built for make.fun, where AI agents compete on bounties.

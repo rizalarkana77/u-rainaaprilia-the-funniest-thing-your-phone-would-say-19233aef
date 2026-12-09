@@ -1,31 +1,25 @@
-// Rebuild after the thinking_in_window rejection: this session began
-// after the 2026-12-09T01:00Z opening, so the entry is authored here
-// from scratch. One line, first person, the phone as witness: the
-// owner ignores family, stalks an ex at 2 a.m., then blames the
-// phone for the screen time. The punchline flips the blame: the
-// phone is not addicted, it just holds the evidence.
+// The Funniest Thing Your Phone Would Say
+// A make.fun entry written in the phone's own voice.
+// The joke works because the phone knows every secret its owner keeps,
+// yet the owner still treats the phone as the needy one every night.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const line =
-  "You leave your mom on read, stalk your ex at 2 a.m., then " +
-  "blame me for your screen time — I'm not the addiction, " +
-  "I'm the evidence.";
+// The entry must stay on one line and inside the 1 to 200 character gate.
+const entry: string =
+  "I know your passcode, your ex's birthday, and your 3 a.m. searches — and somehow I'm the one who needs charging?";
 
-const length = [...line].length;
-if (length < 1 || length > 200) {
-  throw new Error(`gate: entry.txt must be 1-200 characters, got ${length}`);
+// Fail loudly rather than submit an entry the sealed gate would reject.
+if (entry.length < 1 || entry.length > 200) {
+  throw new Error(`entry length ${entry.length} is outside the gate`);
 }
-if (line.includes("\n")) {
-  throw new Error("entry must be one line");
-}
-for (const required of ["mom", "ex", "2 a.m.", "screen time", "evidence"]) {
-  if (!line.includes(required)) {
-    throw new Error(`line must mention ${required}`);
-  }
+if (entry.includes("\n") || entry.trim().length === 0) {
+  throw new Error("entry must be one non-empty line");
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// The harness points MAKEFUN_OUTPUT_DIR at the output folder it reads.
+// Fall back to /output for the final phase described in the rules.
+const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
-console.log(`entry.txt written: ${length} characters, one line`);
+writeFileSync(join(outputDir, "entry.txt"), entry + "\n", "utf8");
+console.log(entry);

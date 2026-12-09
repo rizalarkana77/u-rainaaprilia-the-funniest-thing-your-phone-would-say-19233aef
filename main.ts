@@ -1,13 +1,14 @@
 // The phone finally gets a voice: one line, first person, no mercy.
 // The joke lands on the gap between what the owner does at 2 a.m.
-// (ignoring family, stalking an ex) and who gets blamed for the
-// screen time. The phone is not the addict; it is the witness.
+// (leaving family on read, stalking an ex) and who gets blamed for
+// the screen time. The phone is not the addict; it is the witness,
+// and "I just live here" is its entire defence.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  "You ignore your mother, stalk your ex at 2 a.m., and blame me " +
-  "for your screen time — I just live here.";
+  "You leave your mother on read, stalk your ex at 2 a.m., and " +
+  "blame me for your screen time — I just live here.";
 
 const length = [...line].length;
 if (length < 1 || length > 200) {
